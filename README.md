@@ -1,5 +1,7 @@
 # Abstraction of chemical reaction networks and extraction of minimum autocatalytic cycles 
 
+Version: v1.1.1
+
 This repository implements a method to abstract chemical reaction networks (CRNs) and extract minimum autocatalytic cycles (MACs).
 
 ## Requirements
