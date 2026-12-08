@@ -1,6 +1,7 @@
+%%%%20260617checkOK: only added SAVE_ON%%%%
 %%%%20241210checkOK%%%%
 %%%%%%%%
-function [ NWlist,SpeGroups, Species]= IterateMerge( NWlist ,SpeGroups, Species,zc, MERGE_TYPE ) 
+function [ NWlist,SpeGroups, Species]= IterateMerge( NWlist ,SpeGroups, Species,zc, MERGE_TYPE ,SAVE_ON) 
 
 
 
@@ -31,10 +32,14 @@ while 1
     end
     end
 
-    [ err ]= SaveNW( NWlist,SpeGroups, ['graph_',MERGE_TYPE,num2str(tmp_count)],zc ) ;    
+    if (SAVE_ON==1)
+        [ err ]= SaveNW( NWlist,SpeGroups, ['graph_',MERGE_TYPE,num2str(tmp_count)],zc ) ;   
+    end
 end
-[ err ]= SaveNW( NWlist,SpeGroups, ['graph_',MERGE_TYPE],zc ) ;
 
+if (SAVE_ON==1)
+    [ err ]= SaveNW( NWlist,SpeGroups, ['graph_',MERGE_TYPE],zc ) ;
+end
 
 
 end
